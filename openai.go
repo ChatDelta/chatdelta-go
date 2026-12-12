@@ -78,7 +78,7 @@ func NewOpenAIClient(apiKey, model string, config *ClientConfig) (*OpenAIClient,
 	}
 
 	if model == "" {
-		model = "gpt-3.5-turbo"
+		model = "gpt-6-luna"
 	}
 
 	if config == nil {

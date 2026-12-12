@@ -140,7 +140,7 @@ func TestCreateClient(t *testing.T) {
 			name:     "openai client",
 			provider: "openai",
 			apiKey:   "test-key",
-			model:    "gpt-3.5-turbo",
+			model:    "gpt-6-luna",
 			config:   nil,
 			wantErr:  false,
 		},
@@ -229,7 +229,7 @@ func TestGetDefaultModel(t *testing.T) {
 		provider string
 		expected string
 	}{
-		{"openai", "gpt-3.5-turbo"},
+		{"openai", "gpt-6-luna"},
 		{"anthropic", "claude-3-haiku-20240307"},
 		{"claude", "claude-3-haiku-20240307"},
 		{"google", "gemini-1.5-flash"},
@@ -246,12 +246,12 @@ func TestGetDefaultModel(t *testing.T) {
 }
 
 func TestGetClientInfo(t *testing.T) {
-	client, err := CreateClient("openai", "test-key", "gpt-4", nil)
+	client, err := CreateClient("openai", "test-key", "gpt-6-luna", nil)
 	require.NoError(t, err)
 
 	info := GetClientInfo(client)
 	assert.Equal(t, "OpenAI", info.Name)
-	assert.Equal(t, "gpt-4", info.Model)
+	assert.Equal(t, "gpt-6-luna", info.Model)
 	assert.True(t, info.SupportsStreaming)
 	assert.True(t, info.SupportsConversations)
 }

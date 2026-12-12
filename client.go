@@ -74,7 +74,7 @@ func getAPIKeyFromEnv(provider string) string {
 func getDefaultModel(provider string) string {
 	switch provider {
 	case "openai":
-		return "gpt-3.5-turbo"
+		return "gpt-6-luna"
 	case "anthropic", "claude":
 		return "claude-3-haiku-20240307"
 	case "google", "gemini":

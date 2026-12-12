@@ -78,15 +78,15 @@ func TestInitTracing_InvalidFallsBackToInfo(t *testing.T) {
 }
 
 func TestObservabilityContext(t *testing.T) {
-	ctx := NewObservabilityContext("req-1", "openai", "gpt-4")
+	ctx := NewObservabilityContext("req-1", "openai", "gpt-6-luna")
 	assert.Equal(t, "req-1", ctx.RequestID)
 	assert.Equal(t, "openai", ctx.Provider)
-	assert.Equal(t, "gpt-4", ctx.Model)
+	assert.Equal(t, "gpt-6-luna", ctx.Model)
 
 	fields := ctx.LogFields()
 	assert.Equal(t, "req-1", fields["request_id"])
 	assert.Equal(t, "openai", fields["provider"])
-	assert.Equal(t, "gpt-4", fields["model"])
+	assert.Equal(t, "gpt-6-luna", fields["model"])
 }
 
 func TestTextExporter_Format_ContainsAllFields(t *testing.T) {
