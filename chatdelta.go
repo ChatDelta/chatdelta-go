@@ -7,7 +7,7 @@
 //
 // Basic usage:
 //
-//	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-3.5-turbo", nil)
+//	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-6-luna", nil)
 //	if err != nil {
 //		log.Fatal(err)
 //	}

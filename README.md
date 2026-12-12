@@ -41,7 +41,7 @@ import (
 
 func main() {
     // Create a client (uses OPENAI_API_KEY from environment)
-    client, err := chatdelta.CreateClient("openai", "", "gpt-3.5-turbo", nil)
+    client, err := chatdelta.CreateClient("openai", "", "gpt-6-luna", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -194,7 +194,7 @@ config := chatdelta.NewClientConfig().
     SetBaseURL("https://your-instance.openai.azure.com").
     SetRetryStrategy(chatdelta.RetryStrategyExponentialWithJitter)
 
-client, err := chatdelta.CreateClient("openai", apiKey, "gpt-4", config)
+client, err := chatdelta.CreateClient("openai", apiKey, "gpt-6-luna", config)
 ```
 
 ### Error Handling
@@ -369,7 +369,7 @@ export GEMINI_API_KEY="your-google-key"
 
 When no model is specified, these defaults are used:
 
-- **OpenAI**: `gpt-3.5-turbo`
+- **OpenAI**: `gpt-6-luna`
 - **Claude**: `claude-3-haiku-20240307`  
 - **Gemini**: `gemini-1.5-flash`
 

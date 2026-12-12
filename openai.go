@@ -29,7 +29,7 @@ type openAIRequest struct {
 	Messages    []openAIMessage `json:"messages"`
 	Stream      bool            `json:"stream,omitempty"`
 	Temperature *float64        `json:"temperature,omitempty"`
-	MaxTokens   *int            `json:"max_tokens,omitempty"`
+	MaxTokens   *int            `json:"max_completion_tokens,omitempty"`
 	TopP        *float64        `json:"top_p,omitempty"`
 	FreqPenalty *float64        `json:"frequency_penalty,omitempty"`
 	PresPenalty *float64        `json:"presence_penalty,omitempty"`
@@ -78,7 +78,7 @@ func NewOpenAIClient(apiKey, model string, config *ClientConfig) (*OpenAIClient,
 	}
 
 	if model == "" {
-		model = "gpt-3.5-turbo"
+		model = "gpt-6-luna"
 	}
 
 	if config == nil {
@@ -176,16 +176,7 @@ func (c *OpenAIClient) sendRequest(ctx context.Context, conversation *Conversati
 		}
 	}
 
-	request := openAIRequest{
-		Model:       c.model,
-		Messages:    messages,
-		Stream:      stream,
-		Temperature: c.config.Temperature,
-		MaxTokens:   c.config.MaxTokens,
-		TopP:        c.config.TopP,
-		FreqPenalty: c.config.FrequencyPenalty,
-		PresPenalty: c.config.PresencePenalty,
-	}
+	request := c.newRequest(messages, stream)
 
 	jsonData, err := json.Marshal(request)
 	if err != nil {
@@ -240,16 +231,7 @@ func (c *OpenAIClient) streamRequest(ctx context.Context, conversation *Conversa
 		}
 	}
 
-	request := openAIRequest{
-		Model:       c.model,
-		Messages:    messages,
-		Stream:      true,
-		Temperature: c.config.Temperature,
-		MaxTokens:   c.config.MaxTokens,
-		TopP:        c.config.TopP,
-		FreqPenalty: c.config.FrequencyPenalty,
-		PresPenalty: c.config.PresencePenalty,
-	}
+	request := c.newRequest(messages, true)
 
 	jsonData, err := json.Marshal(request)
 	if err != nil {
@@ -408,4 +390,35 @@ func (c *OpenAIClient) Name() string {
 // Model returns the model identifier
 func (c *OpenAIClient) Model() string {
 	return c.model
+}
+
+// newRequest builds a chat completions request for this client's model.
+// max_completion_tokens is used because reasoning models reject max_tokens.
+func (c *OpenAIClient) newRequest(messages []openAIMessage, stream bool) openAIRequest {
+	request := openAIRequest{
+		Model:     c.model,
+		Messages:  messages,
+		Stream:    stream,
+		MaxTokens: c.config.MaxTokens,
+	}
+	// Reasoning models (gpt-5, gpt-6 and the o-series) reject sampling
+	// parameters at their default reasoning effort, so leave them out.
+	if !isOpenAIReasoningModel(c.model) {
+		request.Temperature = c.config.Temperature
+		request.TopP = c.config.TopP
+		request.FreqPenalty = c.config.FrequencyPenalty
+		request.PresPenalty = c.config.PresencePenalty
+	}
+	return request
+}
+
+// isOpenAIReasoningModel reports whether model is an OpenAI reasoning model.
+func isOpenAIReasoningModel(model string) bool {
+	m := strings.ToLower(model)
+	for _, prefix := range []string{"gpt-5", "gpt-6", "o1", "o3", "o4"} {
+		if strings.HasPrefix(m, prefix) {
+			return true
+		}
+	}
+	return false
 }

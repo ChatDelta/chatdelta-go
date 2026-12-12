@@ -160,15 +160,30 @@ func detectPromptTaskType(lower string) PromptTaskType {
 			}
 		}
 	}
+	// Walk the types in a fixed order so ties resolve the same way on every
+	// run (Go randomizes map iteration). Specific task types come before the
+	// generic ones, so "write a story" is creative rather than generation.
 	best := PromptTaskQA
 	bestCount := 0
-	for tt, count := range counts {
-		if count > bestCount {
+	for _, tt := range promptTaskPriority {
+		if count := counts[tt]; count > bestCount {
 			bestCount = count
 			best = tt
 		}
 	}
 	return best
+}
+
+// promptTaskPriority is the tie-break order for detectPromptTaskType.
+var promptTaskPriority = []PromptTaskType{
+	PromptTaskCreative,
+	PromptTaskTechnical,
+	PromptTaskTranslation,
+	PromptTaskSummarization,
+	PromptTaskReasoning,
+	PromptTaskAnalysis,
+	PromptTaskGeneration,
+	PromptTaskQA,
 }
 
 var technicalTermsList = []string{

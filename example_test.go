@@ -13,7 +13,7 @@ import (
 // ExampleCreateClient demonstrates how to create different AI clients
 func ExampleCreateClient() {
 	// Create an OpenAI client
-	openaiClient, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-3.5-turbo", nil)
+	openaiClient, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-6-luna", nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -35,7 +35,7 @@ func ExampleCreateClient() {
 
 // ExampleAIClient_SendPrompt demonstrates sending a simple prompt
 func ExampleAIClient_SendPrompt() {
-	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-3.5-turbo", nil)
+	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-6-luna", nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func ExampleAIClient_SendConversation() {
 
 // ExampleAIClient_StreamPrompt demonstrates streaming responses
 func ExampleAIClient_StreamPrompt() {
-	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-3.5-turbo", nil)
+	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-6-luna", nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -152,7 +152,7 @@ func ExampleClientConfig() {
 		SetPresencePenalty(0.1).      // Encourage topic diversity
 		SetSystemMessage("You are a creative writing assistant.")
 
-	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-4", config)
+	client, err := chatdelta.CreateClient("openai", "your-api-key", "gpt-6-luna", config)
 	if err != nil {
 		log.Fatal(err)
 	}

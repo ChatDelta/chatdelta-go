@@ -202,7 +202,7 @@ func NewAiOrchestrator(clients []AIClient, strategy OrchestrationStrategy) *AiOr
 	caps := make(map[string]ModelCapabilities, len(clients))
 	for _, c := range clients {
 		caps[c.Name()] = ModelCapabilities{
-			Name:             c.Name(),
+			Name:              c.Name(),
 			SupportsStreaming: c.SupportsStreaming(),
 		}
 	}

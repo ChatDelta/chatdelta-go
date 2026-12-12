@@ -43,7 +43,7 @@ func NewChatSessionWithSystemMessage(client AIClient, message string) *ChatSessi
 // If an error occurs, the user message is removed from history.
 func (s *ChatSession) Send(ctx context.Context, message string) (string, error) {
 	s.conversation.AddUserMessage(message)
-	
+
 	response, err := s.client.SendConversation(ctx, s.conversation)
 	if err != nil {
 		// Remove the user message if the request failed
@@ -52,7 +52,7 @@ func (s *ChatSession) Send(ctx context.Context, message string) (string, error) 
 		}
 		return "", err
 	}
-	
+
 	s.conversation.AddAssistantMessage(response)
 	return response, nil
 }
@@ -62,7 +62,7 @@ func (s *ChatSession) Send(ctx context.Context, message string) (string, error) 
 // The conversation history is updated the same as Send.
 func (s *ChatSession) SendWithMetadata(ctx context.Context, message string) (*AiResponse, error) {
 	s.conversation.AddUserMessage(message)
-	
+
 	response, err := s.client.SendConversationWithMetadata(ctx, s.conversation)
 	if err != nil {
 		// Remove the user message if the request failed
@@ -71,7 +71,7 @@ func (s *ChatSession) SendWithMetadata(ctx context.Context, message string) (*Ai
 		}
 		return nil, err
 	}
-	
+
 	s.conversation.AddAssistantMessage(response.Content)
 	return response, nil
 }
@@ -81,7 +81,7 @@ func (s *ChatSession) SendWithMetadata(ctx context.Context, message string) (*Ai
 // The returned channel is buffered and will be closed when streaming ends.
 func (s *ChatSession) Stream(ctx context.Context, message string) (<-chan StreamChunk, error) {
 	s.conversation.AddUserMessage(message)
-	
+
 	chunks, err := s.client.StreamConversation(ctx, s.conversation)
 	if err != nil {
 		// Remove the user message if the request failed
@@ -90,7 +90,7 @@ func (s *ChatSession) Stream(ctx context.Context, message string) (<-chan Stream
 		}
 		return nil, err
 	}
-	
+
 	// Create a wrapper channel to collect the full response
 	wrapped := make(chan StreamChunk, 100)
 	go func() {
@@ -105,7 +105,7 @@ func (s *ChatSession) Stream(ctx context.Context, message string) (<-chan Stream
 			}
 		}
 	}()
-	
+
 	return wrapped, nil
 }
 

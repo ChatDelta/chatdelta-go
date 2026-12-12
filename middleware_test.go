@@ -13,13 +13,13 @@ import (
 )
 
 func TestValidateJSONResponse_Valid(t *testing.T) {
-	data := []byte(`{"choices": [], "model": "gpt-4"}`)
+	data := []byte(`{"choices": [], "model": "gpt-6-luna"}`)
 	err := validateJSONResponse(data, "choices", "model")
 	assert.NoError(t, err)
 }
 
 func TestValidateJSONResponse_MissingField(t *testing.T) {
-	data := []byte(`{"model": "gpt-4"}`)
+	data := []byte(`{"model": "gpt-6-luna"}`)
 	err := validateJSONResponse(data, "choices")
 	assert.Error(t, err)
 	ce, ok := err.(*ClientError)
