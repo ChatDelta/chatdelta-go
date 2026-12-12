@@ -9,7 +9,7 @@ import (
 // Role should be one of "system", "user", or "assistant".
 type Message struct {
 	// Role of the message sender ("system", "user", or "assistant")
-	Role    string `json:"role"`
+	Role string `json:"role"`
 	// Content of the message
 	Content string `json:"content"`
 }
@@ -55,28 +55,28 @@ func (c *Conversation) AddAssistantMessage(content string) {
 // Not all fields are populated by all providers.
 type ResponseMetadata struct {
 	// ModelUsed is the actual model version used (may differ from requested)
-	ModelUsed        string      `json:"model_used,omitempty"`
+	ModelUsed string `json:"model_used,omitempty"`
 	// PromptTokens is the number of tokens in the prompt
-	PromptTokens     int         `json:"prompt_tokens,omitempty"`
+	PromptTokens int `json:"prompt_tokens,omitempty"`
 	// CompletionTokens is the number of tokens in the completion
-	CompletionTokens int         `json:"completion_tokens,omitempty"`
+	CompletionTokens int `json:"completion_tokens,omitempty"`
 	// TotalTokens is the sum of prompt and completion tokens
-	TotalTokens      int         `json:"total_tokens,omitempty"`
+	TotalTokens int `json:"total_tokens,omitempty"`
 	// FinishReason indicates why generation ended (e.g., "stop", "length", "content_filter")
-	FinishReason     string      `json:"finish_reason,omitempty"`
+	FinishReason string `json:"finish_reason,omitempty"`
 	// SafetyRatings contains provider-specific safety or content filter results
-	SafetyRatings    interface{} `json:"safety_ratings,omitempty"`
+	SafetyRatings interface{} `json:"safety_ratings,omitempty"`
 	// RequestID for debugging and tracking
-	RequestID        string      `json:"request_id,omitempty"`
+	RequestID string `json:"request_id,omitempty"`
 	// LatencyMs is the time taken to generate response in milliseconds
-	LatencyMs        int64       `json:"latency_ms,omitempty"`
+	LatencyMs int64 `json:"latency_ms,omitempty"`
 }
 
 // AiResponse combines the text content with response metadata.
 // Use this when you need detailed information about token usage and performance.
 type AiResponse struct {
 	// Content is the actual text response from the AI
-	Content  string           `json:"content"`
+	Content string `json:"content"`
 	// Metadata contains additional information about the response
 	Metadata ResponseMetadata `json:"metadata"`
 }
@@ -85,9 +85,9 @@ type AiResponse struct {
 // When Finished is true, this is the final chunk and Metadata may be populated.
 type StreamChunk struct {
 	// Content of this chunk
-	Content  string            `json:"content"`
+	Content string `json:"content"`
 	// Finished indicates if this is the final chunk
-	Finished bool              `json:"finished"`
+	Finished bool `json:"finished"`
 	// Metadata is only populated on the final chunk
 	Metadata *ResponseMetadata `json:"metadata,omitempty"`
 }
@@ -97,11 +97,11 @@ type RetryStrategy string
 
 const (
 	// RetryStrategyFixed uses a fixed delay between retries
-	RetryStrategyFixed               RetryStrategy = "fixed"
+	RetryStrategyFixed RetryStrategy = "fixed"
 	// RetryStrategyLinear increases delay linearly with each attempt
-	RetryStrategyLinear              RetryStrategy = "linear"
+	RetryStrategyLinear RetryStrategy = "linear"
 	// RetryStrategyExponentialBackoff doubles the delay with each attempt
-	RetryStrategyExponentialBackoff  RetryStrategy = "exponential"
+	RetryStrategyExponentialBackoff RetryStrategy = "exponential"
 	// RetryStrategyExponentialWithJitter adds random jitter to prevent thundering herd
 	RetryStrategyExponentialWithJitter RetryStrategy = "exponential_with_jitter"
 )
@@ -111,25 +111,25 @@ const (
 // then use the Set* methods to customize.
 type ClientConfig struct {
 	// Timeout for HTTP requests
-	Timeout          time.Duration
+	Timeout time.Duration
 	// Retries is the number of retry attempts for failed requests
-	Retries          int
+	Retries int
 	// Temperature controls randomness (0.0-2.0), higher = more random
-	Temperature      *float64
+	Temperature *float64
 	// MaxTokens limits the response length
-	MaxTokens        *int
+	MaxTokens *int
 	// TopP is nucleus sampling parameter (0.0-1.0)
-	TopP             *float64
+	TopP *float64
 	// FrequencyPenalty reduces repetition of token sequences (-2.0 to 2.0)
 	FrequencyPenalty *float64
 	// PresencePenalty reduces repetition of any tokens that have appeared (-2.0 to 2.0)
-	PresencePenalty  *float64
+	PresencePenalty *float64
 	// SystemMessage sets context for the AI assistant
-	SystemMessage    *string
+	SystemMessage *string
 	// BaseURL allows custom endpoints (e.g., Azure OpenAI, local models)
-	BaseURL          *string
+	BaseURL *string
 	// RetryStrategy determines how delays are calculated between retries
-	RetryStrategy    RetryStrategy
+	RetryStrategy RetryStrategy
 }
 
 // NewClientConfig creates a new ClientConfig with default values
@@ -240,7 +240,7 @@ type ParallelResult struct {
 	// ClientName identifies which client produced this result
 	ClientName string
 	// Result contains the successful response text
-	Result     string
+	Result string
 	// Error contains any error that occurred
-	Error      error
+	Error error
 }
